@@ -64,8 +64,9 @@
   font-family: var(--font-sans);
 }
 
+/* Fluid, not a flat 1.5rem: shrinks on a narrow phone instead of crowding the card. */
 #kc-header-wrapper {
-  font-size: 1.5rem;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -86,7 +87,7 @@
 }
 
 :root[data-theme] .pf-v5-c-title {
-  --pf-v5-c-title--m-3xl--FontSize: 1.5rem;
+  --pf-v5-c-title--m-3xl--FontSize: clamp(1.25rem, 1rem + 1vw, 1.5rem);
   --pf-v5-c-title--m-3xl--FontWeight: 600;
 }
 
