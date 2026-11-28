@@ -106,7 +106,23 @@ not just a full desktop window:
 container-query-driven (responds to the space it actually has, not
 `window.innerWidth`, so it also works correctly if ever nested somewhere
 narrower than the full page), not a fixed set of device breakpoints bolted
-on afterward. See `src/components/grid/README.md`.
+on afterward. Since `v0.9.0`, it has a dedicated **phone mode** (`phone`
+prop on `GridLayout`, `phoneColSpan`/`phoneRowSpan`/`phoneOrder` on
+`GridItem`): on containers up to 640px it switches from square cells to a
+narrow-column, variable-height grid instead of just shrinking columns. See
+`src/components/grid/README.md` in `teaz_pro_ui` for the full mechanism —
+portal's `DashboardView.vue` is the reference consumer.
+
+A dashboard-style app gets this for free by using `GridLayout`. A
+single-view app (no grid) follows the same underlying idiom by hand:
+`container-type: inline-size` on the piece of layout that needs to react,
+then `@container` rules on it or its children — never `@media
+(max-width/min-width: …)`, which measures the viewport instead of the
+actual space available. `StatusListTile` (stacks a row's label above its
+state text when the cell is too narrow for both) and, as of the same
+release, every view in `teaz_pro_wiki` (its settings, search, page and
+comment views, previously on hand-rolled `@media` breakpoints) are the
+worked examples to copy from.
 
 When building a new layout piece: ask what it looks like at 375px and at
 ~700px before considering it done, the same way `GridLayout`'s container
