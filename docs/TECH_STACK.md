@@ -240,6 +240,18 @@ temporarily and run `npm run dev -- --mode production`.
   host, so no CORS is needed. Portal's `compose.yml` and Dockerfiles are
   the template. The frontend build stage installs `git`, since
   `teaz_pro_ui` is a GitHub dependency.
+- The same deploy can be started from **Teaz Pulse**: every app has a
+  Deploy button there, which runs `git pull --ff-only` and
+  `docker compose up -d --build` in the folder the app was started from.
+  Nothing to add to the app, but its checkout must lie below the deployer's
+  `DEPLOY_ROOT`, be owned by its `DEPLOY_UID`, and have been started with
+  `docker compose up` in that checkout. Details in `teaz_pro_pulse`'s README.
+- Every container has a memory limit: `mem_limit` in `compose.yml`, by
+  default `64m` for the frontend and `384m` for the backend, overridable
+  via `FRONTEND_MEM_LIMIT` / `BACKEND_MEM_LIMIT` in `.env`. The backend's
+  JVM heap follows the limit (`JAVA_TOOL_OPTIONS` with
+  `-XX:MaxRAMPercentage=75` and G1's periodic GC, which hands idle memory
+  back to the host). The template's `compose.yml` has both.
 - Every container carries the label `pro.teaz.pulse.app=<App name>`, the
   short name without "Teaz" (`Portal`, `Study`, as in the TopBar; the
   template's `compose.yml` has it), so it shows up in **Teaz Pulse**
