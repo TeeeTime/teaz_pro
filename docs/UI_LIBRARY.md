@@ -36,13 +36,13 @@ GitHub tags show the newest one):
 
 ```sh
 cd frontend
-npm install github:TeeeTime/teaz_pro_ui#v0.11.0
+npm install github:TeeeTime/teaz_pro_ui#v0.11.1
 ```
 
 `package.json` then contains:
 
 ```json
-"@teeetime/teaz-pro-ui": "github:TeeeTime/teaz_pro_ui#v0.11.0"
+"@teeetime/teaz-pro-ui": "github:TeeeTime/teaz_pro_ui#v0.11.1"
 ```
 
 npm clones the repo and builds it on install (its `prepare` script), so
@@ -129,7 +129,7 @@ components, so they work on any element (`<button>`, `<a>`, `<RouterLink>`,
 | Class | What |
 | ----- | ---- |
 | `.btn` | A button. Modifiers: `--primary` (the one main action of a place), `--danger` (destructive: red border and icon), `--ghost` (no frame until hovered), `--small`, `--icon` (icon only, square, needs an `aria-label`; framed, borderless with `--ghost`), `--link` (inline, looks like a link). |
-| `.field` | A text input, textarea or select. |
+| `.field` | A text input, textarea or select. Page-colored, for a field on a panel, card or dialog; add `.field--on-page` when it sits directly on the page background, so it takes the surface color. |
 | `.label` | The label above a field. |
 | `.section-label` | Small uppercase heading over a section or card. |
 | `.hint` | Explanation under a field. |
@@ -161,7 +161,7 @@ worth adding here or not a button (a list row, a card).
 - **Everything the [Style guide](STYLE_GUIDE.md) requires** applies to the
   library as well: tokens only, no rounded corners, Lucide icons via
   `Icon`, works at ~375px and ~700px.
-- **Pin a tag, never a branch.** `#v0.11.0`, not `#main`: a branch reference
+- **Pin a tag, never a branch.** `#v0.11.1`, not `#main`: a branch reference
   changes under you on the next `npm install`, a tag doesn't.
 
 ## Changing the library
@@ -192,7 +192,7 @@ worth adding here or not a button (a list row, a card).
 4. Update each app, from its `frontend/`:
 
    ```sh
-   npm install github:TeeeTime/teaz_pro_ui#v0.11.0
+   npm install github:TeeeTime/teaz_pro_ui#v0.11.1
    ```
 
    This sets the tag in `package.json` and the commit in
