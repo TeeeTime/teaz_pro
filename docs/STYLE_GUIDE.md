@@ -118,7 +118,10 @@ single-view app (no grid) follows the same underlying idiom by hand:
 `container-type: inline-size` on the piece of layout that needs to react,
 then `@container` rules on it or its children — never `@media
 (max-width/min-width: …)`, which measures the viewport instead of the
-actual space available. `StatusListTile` (stacks a row's label above its
+actual space available. Media queries about the device rather than the
+space are fine: `(pointer: coarse)` and `(hover: none)` for touch (bigger
+targets, no hover-only information), `(prefers-reduced-motion)`. An
+overlay that covers the screen (`Sheet`) is its own container. `StatusListTile` (stacks a row's label above its
 state text when the cell is too narrow for both) and, as of the same
 release, every view in `teaz_pro_wiki` (its settings, search, page and
 comment views, previously on hand-rolled `@media` breakpoints) are the
@@ -178,10 +181,14 @@ search or notifications here without that being asked for.
    hardcode a corner radius, don't add a new rounded element. The avatar's
    `border-radius: 50%` is the one explicit, documented exception — it
    doesn't set a precedent for adding more.
-3. Icons from `Icon.vue` by name — never an emoji character, in markup or
+3. Buttons, fields, labels and notices from `controls.css` (`.btn`,
+   `.field`, ...), on/off from `Switch` — don't style them again per
+   component.
+4. Icons from `Icon.vue` by name — never an emoji character, in markup or
    mock data.
-4. Font from `--font-sans` — never hardcode a `font-family`.
-5. Check the component's own layout at ~375px and ~700px wide before
-   calling it done, not just full desktop width.
-6. If it knows nothing about the app it's in, it goes into `teaz_pro_ui`,
+5. Font from `--font-sans` — never hardcode a `font-family`.
+6. Check the component's own layout at ~375px and ~700px wide before
+   calling it done, not just full desktop width, and on a touch screen:
+   nothing only on hover, targets big enough for a finger.
+7. If it knows nothing about the app it's in, it goes into `teaz_pro_ui`,
    not into the app (see [UI library](UI_LIBRARY.md#rules)).

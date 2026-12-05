@@ -36,6 +36,7 @@ theme — same structure as `dark`, different hue).
 | `--color-status-critical`| Reserved for failed/down state, used as a small **swatch mark**, always paired with a visible text label. |
 | `--color-shadow`         | Resting elevation shadow color (use with low blur).   |
 | `--color-shadow-strong`  | Raised/hover elevation shadow color.                  |
+| `--color-backdrop`       | Dims the page behind a modal panel or overlay (`Sheet`, drawers). |
 | `--color-content-<name>` | User-chosen **text** color in written content (Wiki pages), `<name>` one of `gray`, `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`. 4.5:1+ on `--color-surface` and `--color-bg`. See rule 6. |
 | `--color-content-<name>-bg` | User-chosen **text background** (highlight) in written content, same names. `--color-text-primary` is 4.5:1+ on each, every `--color-content-<name>` 3:1+ on each. |
 
@@ -60,6 +61,7 @@ they're shared geometry/typography, not part of color switching.
 | `--color-status-good`      | `#006300` | `#0ca30c` | `#0ca30c` |
 | `--color-status-warning`   | `#fab219` | `#fab219` | `#fab219` |
 | `--color-status-critical`  | `#d03b3b` | `#d03b3b` | `#d03b3b` |
+| `--color-backdrop`         | `rgba(16, 24, 40, 0.35)` | `rgba(0, 0, 0, 0.5)` | `rgba(0, 8, 24, 0.55)` |
 
 Content colors (`--color-content-<name>` / `--color-content-<name>-bg`):
 
