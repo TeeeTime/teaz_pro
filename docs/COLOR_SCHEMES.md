@@ -3,7 +3,11 @@
 All theming lives in `tokens/themes.css` (this repo) as CSS custom
 properties, scoped per theme under `:root[data-theme="..."]`. The active
 theme is just an attribute on `<html>`, switched at runtime by `useTheme()` from
-`teaz_pro_ui` and persisted to `localStorage`.
+`teaz_pro_ui` and saved in the cookie `teaz-theme` on `Domain=teaz.pro`. Every
+app and the Keycloak login page read the same cookie, so one choice applies
+across the ecosystem in a browser (each device has its own). Each app's
+`index.html` sets the attribute from the cookie before its JS loads; see the
+`teaz_pro_ui` README, section Theme.
 
 `tokens/themes.css` is the source of truth. Consumers keep a verbatim copy:
 
@@ -86,7 +90,8 @@ Content colors (`--color-content-<name>` / `--color-content-<name>-bg`):
 2. **Adding a new theme** means adding a new `:root[data-theme="..."]`
    block in `themes.css` that defines every token in the reference table
    above, and adding the theme's name to the `THEMES` tuple in each app's
-   `useTheme.ts` and to `THEMES`/`LABELS` in the Keycloak theme's
+   `useTheme.ts`, to the theme names in the `<head>` snippet of every app's
+   `index.html`, and to `THEMES`/`LABELS` in the Keycloak theme's
    `resources/js/theme.js`. Missing a token means that theme silently falls back to
    nothing (unstyled) for whatever uses it.
 3. **Adding a new component that needs a new kind of token** (e.g. a

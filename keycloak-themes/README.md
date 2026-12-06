@@ -18,7 +18,7 @@ covered, and Keycloak upgrades keep working.
 | `resources/css/tokens.css` | **Verbatim copy** of `tokens/themes.css` in this repo. When the tokens change there, copy the file here again (keep the one-line header). |
 | `resources/css/teaz.css` | Maps PatternFly's variables onto the tokens, plus a few layout tweaks. Never hardcode a color here either. |
 | `resources/img/favicon.ico` | Copy of `assets/favicon.ico` in this repo; `keycloak.v2` loads its favicon from this path. |
-| `resources/js/theme.js` | Applies the theme before first paint and adds the theme toggle (top right, cycles like the TopBar). Stored in `localStorage` on the auth domain, default follows the OS setting. |
+| `resources/js/theme.js` | Applies the theme before first paint and adds the theme toggle (top right, cycles like the TopBar). Stored in the cookie `teaz-theme` on `Domain=teaz.pro`, shared with every app (`useTheme()` in `teaz_pro_ui`). Default follows the OS setting. |
 
 ## Deploying
 
